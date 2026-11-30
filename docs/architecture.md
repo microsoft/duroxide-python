@@ -343,7 +343,7 @@ The application or supervisor must terminate the process, even after actual late
 Operational and startup failures raise `RuntimeError`; they do not report successful retirement.
 The SDK never kills the process.
 This adapter does not add the .NET foreign-continuation barrier or track arbitrary Python work.
-The matching unreleased core contains named user-cleanup failures while preserving
+Core 0.2.1 or later contains named user-cleanup failures while preserving
 actual outer results and valid finalized decisions. A synchronous Python callback
 remains owned until it returns; a shutdown timeout cannot preempt it.
 Application-created threads or other unregistered descendants remain a separate

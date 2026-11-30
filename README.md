@@ -55,8 +55,8 @@ Proven cleanup releases obsolete native activity-callback ownership, including a
 Terminal outcomes and the original budgets remain available.
 Unproven cleanup never permits callback release.
 
-These unreleased changes require a compatible core lifecycle release before distribution.
-A temporary local Cargo override provides development evidence, not a release dependency pin.
+These unreleased SDK changes require published Rust core 0.2.1 or later.
+The native build resolves the core from crates.io without a local override.
 
 ### Passive stop observation
 

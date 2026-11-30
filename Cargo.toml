@@ -11,7 +11,7 @@ crate-type = ["cdylib"]
 test-hooks = ["duroxide/test-hooks"]
 
 [dependencies]
-duroxide = { version = "0.2.0", features = ["sqlite"] }
+duroxide = { version = "0.2.1", features = ["sqlite"] }
 duroxide-pg = "0.2.0"
 pyo3 = { version = "0.23", features = ["extension-module", "abi3-py39"] }
 async-trait = "0.1"
