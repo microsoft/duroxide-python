@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-11-30
+
+### Changed
+
+- Updated the `duroxide` runtime from `0.1.32` to `0.2.0` and the
+  `duroxide-pg` provider from `0.1.37` to `0.2.0`.
+
 ## [0.2.2] - 2026-10-21
 
 ### Changed
