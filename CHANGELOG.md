@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The SDK now requires CPython 3.11 or newer; Python 3.9 and 3.10 are no
+  longer supported. Wheels use the `cp311-abi3` tag, and the CI smoke test
+  matrix covers standard CPython 3.11 through 3.15.
+
 ## [0.3.0] - 2026-11-30
 
 ### Changed
