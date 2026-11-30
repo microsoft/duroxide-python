@@ -1,7 +1,7 @@
 # Release Policy
 
 `duroxide` is published to PyPI by Microsoft's internal open-source release
-infrastructure. Publishing credentials and release execution remain outside
+infrastructure. Publishing credentials and package builds for PyPI remain outside
 this repository.
 
 ## Contributor Workflow
@@ -18,10 +18,19 @@ the release pull request's exact merge commit with explicit approval. A
 Microsoft maintainer then uses that tag with the internal release pipeline to
 build and publish the package to PyPI.
 
+## GitHub Release Notes
+
+Maintainers may create a notes-only GitHub Release for an existing release
+tag. Use the matching version's entry in `CHANGELOG.md` at that tag as the
+release notes. Tags are immutable: select the existing tag on GitHub; do not
+create, move, or replace a tag to add notes.
+
+A GitHub Release documents the version. Do not attach package artifacts or
+use the GitHub Release to trigger PyPI publishing.
+
 ## Publishing Boundary
 
-- Do not publish directly to PyPI for the Microsoft release.
-- Do not create a GitHub Release manually.
+- Publish to PyPI only through Microsoft's internal release pipeline.
 - Do not request or store Microsoft publishing credentials in this repository.
 
 For release questions, open a GitHub issue without including credentials or
