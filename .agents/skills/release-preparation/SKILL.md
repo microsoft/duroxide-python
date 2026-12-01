@@ -15,6 +15,9 @@ pipeline, or request publishing credentials.
 ## Prepare the Release
 
 1. Confirm the target semantic version with the user if it was not provided.
+   For a 0.x SDK, a change to the minimum supported CPython version requires
+   at least the next minor version. For a patch on an older line, branch from
+   the original release tag and keep its runtime minimum.
 2. Set the same version in:
    - `pyproject.toml` under `[project]`
    - `Cargo.toml` under `[package]`

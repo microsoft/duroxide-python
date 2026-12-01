@@ -30,6 +30,10 @@ Write durable workflows as Python generators. The Rust runtime handles replay, p
 pip install duroxide
 ```
 
+The next minor release (0.4.0) requires CPython 3.11 or newer. On CPython
+3.9 or 3.10, `pip install -U duroxide` may leave 0.3.0 installed rather than
+report an error. Upgrade Python before installing 0.4.0.
+
 Prebuilt wheels are published for macOS arm64/x64, Linux manylinux x86_64 and
 aarch64, and Windows x86_64.
 

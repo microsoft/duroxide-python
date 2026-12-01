@@ -69,6 +69,7 @@ jobs:
         with:
           name: wheels-macos-${{ matrix.target }}
           path: dist/*.whl
+          if-no-files-found: error
 
   # ── Linux (x86_64 + aarch64, manylinux) ───────────────────
   linux:
@@ -109,6 +110,7 @@ jobs:
         with:
           name: wheels-linux-${{ matrix.target }}
           path: dist/*.whl
+          if-no-files-found: error
 
   # ── Windows (x86_64) ─────────────────────────────────────────
   windows:
@@ -134,6 +136,7 @@ jobs:
         with:
           name: wheels-windows-${{ matrix.target }}
           path: dist/*.whl
+          if-no-files-found: error
 
   # ── Source distribution ─────────────────────────────────────
   sdist:
@@ -151,11 +154,12 @@ jobs:
         with:
           name: wheels-sdist
           path: dist/*.tar.gz
+          if-no-files-found: error
 
   # ── Packaging smoke: install wheel into fresh venv on real OSes ──
   smoke-local:
     name: Smoke (local) ${{ matrix.os }} py${{ matrix.python }}
-    needs: [macos, linux, windows]
+    needs: [macos, linux, windows, sdist]
     env:
       PIP_ONLY_BINARY: duroxide
     strategy:
@@ -180,22 +184,24 @@ jobs:
           pattern: wheels-*
           merge-multiple: true
           path: wheels
-      - name: List wheels
-        shell: bash
+      - name: Check wheel tags and metadata
+        shell: python
         run: |
-          ls -lh wheels/
-          shopt -s nullglob
-          wheels=(wheels/*.whl)
-          if (( ${#wheels[@]} == 0 )); then
-            echo "::error::No wheel artifacts found"
-            exit 1
-          fi
-          for wheel in "${wheels[@]}"; do
-            [[ "$wheel" == *-cp311-abi3-*.whl ]] || {
-              echo "::error file=$wheel::Expected a cp311-abi3 wheel"
-              exit 1
-            }
-          done
+          from email.parser import BytesParser
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          wheels = sorted(Path("wheels").glob("*.whl"))
+          if not wheels:
+              raise SystemExit("No wheel artifacts found")
+          for wheel in wheels:
+              if wheel.stem.rsplit("-", 3)[-3:-1] != ["cp311", "abi3"]:
+                  raise SystemExit(f"{wheel}: expected a cp311-abi3 wheel")
+              with ZipFile(wheel) as archive:
+                  metadata, = (p for p in archive.namelist() if p.endswith(".dist-info/METADATA"))
+                  requires = BytesParser().parsebytes(archive.read(metadata), headersonly=True)["Requires-Python"]
+              if requires != ">=3.11":
+                  raise SystemExit(f"{wheel}: expected Requires-Python >=3.11, got {requires!r}")
       - name: Run smoke (local wheel)
         if: runner.os != 'Windows'
         env:

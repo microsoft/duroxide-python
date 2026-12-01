@@ -8,6 +8,10 @@ This guide covers how to build workflows with duroxide-python. For architecture 
 pip install duroxide
 ```
 
+Use CPython 3.11 or newer for the upcoming 0.4.0 release. Version 0.3.0
+still supports CPython 3.9 and 3.10. On those interpreters, pip skips
+incompatible releases, so `pip install -U duroxide` may stay on 0.3.0.
+
 ## Core Concepts
 
 | Concept | What It Is |

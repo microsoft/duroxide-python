@@ -18,6 +18,15 @@ the release pull request's exact merge commit with explicit approval. A
 Microsoft maintainer then uses that tag with the internal release pipeline to
 build and publish the package to PyPI.
 
+## CPython support
+
+Review the minimum supported CPython version when an interpreter reaches
+[upstream end of life](https://devguide.python.org/versions/). Dropping
+support is a release decision, not an automatic change on the EOL date.
+While the SDK is at 0.x, changing the minimum requires at least the next
+minor release. Prepare patches for an older line from its release tag and
+preserve that line's minimum.
+
 ## GitHub Release Notes
 
 Maintainers may create a notes-only GitHub Release for an existing release
