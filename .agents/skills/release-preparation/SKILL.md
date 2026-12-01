@@ -5,12 +5,12 @@ description: Preparing duroxide-python release pull requests. Use when bumping t
 
 # Release Preparation
 
-This skill prepares the repository changes for a release. Publishing is handled
-by Microsoft's internal release infrastructure as described in
-`RELEASE_POLICY.md`.
+This skill covers release preparation, tagging, and GitHub release notes.
+Only Microsoft's internal release pipeline publishes to PyPI, as described
+in `RELEASE_POLICY.md`.
 
-Do not publish to PyPI, create a GitHub Release, start the internal release
-pipeline, or request publishing credentials.
+Do not publish directly to PyPI, start the internal release pipeline, or
+request publishing credentials.
 
 ## Prepare the Release
 
@@ -62,3 +62,14 @@ After the pull request is merged:
 For example, package version `0.1.29` uses tag `v0.1.29`. Treat release tags as
 immutable; never move or reuse an existing tag. Never substitute the current
 `origin/main` or `HEAD` tip for the release pull request's merge SHA.
+
+## Publish GitHub Release Notes
+
+Every release tag must have a notes-only GitHub Release. Follow the
+developer's requested timing: publish the notes before or after PyPI
+publication. If timing is unspecified, ask which order to use.
+
+Once the approved tag exists on `origin`, check whether it already has a
+GitHub Release. If not, publish one against that exact tag using its version
+entry from the tagged `CHANGELOG.md`. Do not create or move a tag to publish
+notes, upload package assets, or trigger PyPI publication.

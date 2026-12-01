@@ -1,8 +1,7 @@
 # Release Policy
 
-`duroxide` is published to PyPI by Microsoft's internal open-source release
-infrastructure. Publishing credentials and package builds for PyPI remain outside
-this repository.
+Microsoft's internal release pipeline publishes `duroxide` to PyPI. Publishing
+credentials and package builds for PyPI remain outside this repository.
 
 ## Contributor Workflow
 
@@ -29,10 +28,11 @@ preserve that line's minimum.
 
 ## GitHub Release Notes
 
-Maintainers may create a notes-only GitHub Release for an existing release
-tag. Use the matching version's entry in `CHANGELOG.md` at that tag as the
-release notes. Tags are immutable: select the existing tag on GitHub; do not
-create, move, or replace a tag to add notes.
+Every release tag must have a notes-only GitHub Release. The developer chooses
+whether maintainers publish the notes before or after PyPI publication.
+Use the matching version's entry in `CHANGELOG.md` at that tag as the release
+notes. Tags are immutable: select the existing tag on GitHub; do not create,
+move, or replace a tag to add notes.
 
 A GitHub Release documents the version. Do not attach package artifacts or
 use the GitHub Release to trigger PyPI publishing.
