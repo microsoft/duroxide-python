@@ -30,7 +30,8 @@ Write durable workflows as Python generators. The Rust runtime handles replay, p
 pip install duroxide
 ```
 
-The next minor release (0.4.0) requires CPython 3.11 or newer. On CPython
+Starting with 0.4.0, duroxide requires CPython 3.11 or newer. The minimum
+for 0.3.0 is CPython 3.9. On CPython
 3.9 or 3.10, `pip install -U duroxide` may leave 0.3.0 installed rather than
 report an error. Upgrade Python before installing 0.4.0.
 
@@ -256,6 +257,8 @@ reply = json.loads(status.custom_status)
 ```
 
 ## Development
+
+Requires CPython 3.11 or newer.
 
 Install Rust through [rustup](https://rustup.rs/). The root `rust-toolchain.toml`
 selects the compiler for local builds and GitHub Actions, including wheel builds

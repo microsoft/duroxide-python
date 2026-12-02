@@ -9,9 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The next minor release (0.4.0) requires CPython 3.11 or newer. The minimum
-  for 0.3.0 remains CPython 3.9. Starting with 0.4.0, wheels use the
-  `cp311-abi3` tag, and CI smoke-tests standard CPython 3.11 through 3.15.
+- Starting with 0.4.0, duroxide requires CPython 3.11 or newer and ships
+  `cp311-abi3` wheels. The minimum for 0.3.0 remains CPython 3.9. Upgrade
+  Python before upgrading duroxide: on 3.9 or 3.10, `pip install -U duroxide`
+  may stay on 0.3.0 without an error.
 
 ## [0.3.0] - 2026-11-30
 

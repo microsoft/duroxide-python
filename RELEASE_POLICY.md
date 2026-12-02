@@ -23,19 +23,26 @@ Review the minimum supported CPython version when an interpreter reaches
 [upstream end of life](https://devguide.python.org/versions/). Dropping
 support is a release decision, not an automatic change on the EOL date.
 While the SDK is at 0.x, changing the minimum requires at least the next
-minor release. Prepare patches for an older line from its release tag and
-preserve that line's minimum.
+minor release. No further 0.3.x releases are planned from the current release
+pipeline. For fixes, move to CPython 3.11 or newer and duroxide 0.4.x.
 
 ## GitHub Release Notes
 
-Every release tag must have a notes-only GitHub Release. The developer chooses
-whether maintainers publish the notes before or after PyPI publication.
-Use the matching version's entry in `CHANGELOG.md` at that tag as the release
-notes. Tags are immutable: select the existing tag on GitHub; do not create,
-move, or replace a tag to add notes.
+Every new release tag must have a published, notes-only GitHub Release.
+`v0.3.0` already has one; do not backfill older tags or change historical
+releases or assets. The maintainer operating the release publishes the tagged
+version's changelog and upgrade notes. Tag approval alone does not authorize
+public notes. The developer's explicit request to publish the notes is
+sufficient; follow their choice of before or after PyPI, and ask if timing is
+unspecified.
 
-A GitHub Release documents the version. Do not attach package artifacts or
-use the GitHub Release to trigger PyPI publishing.
+Verify that the remote tag points to the approved merge commit and use
+`--verify-tag`; never create, move, or replace a tag while publishing notes.
+Mark only the highest stable release Latest, and mark prereleases accordingly.
+For early notes, include “PyPI publication pending” and update that line when
+publication completes or is abandoned. For after-PyPI notes, first verify the
+expected files are on PyPI. Check the published notes, tag, status and empty
+asset list. A GitHub Release must not trigger PyPI publication.
 
 ## Publishing Boundary
 
