@@ -15,10 +15,7 @@ request publishing credentials.
 ## Prepare the Release
 
 1. Confirm the target semantic version with the user if it was not provided.
-   For a 0.x SDK, a change to the minimum supported CPython version requires
-   at least the next minor version. The 3.11 floor starts in 0.4.0, not
-   `v0.3.0`. No further 0.3.x releases are planned from the current release
-   pipeline; users needing fixes must move to CPython 3.11+ and 0.4.x.
+   Check runtime-floor and maintenance-line decisions against `RELEASE_POLICY.md`.
 2. Set the same version in:
    - `pyproject.toml` under `[project]`
    - `Cargo.toml` under `[package]`
@@ -38,11 +35,9 @@ preparation.
 Before presenting the changes:
 
 - Confirm the versions in `pyproject.toml` and `Cargo.toml` match.
-- When changing the CPython minimum, align `pyproject.toml` (`requires-python`
-  and classifiers), `Cargo.toml` (PyO3 `abi3-py311` for 0.4.0), the matrix in
-  `.github/workflows/build.yml`, `ci/validate_artifacts.py` and its tests in
-  `tests/test_artifact_metadata.py`. Update `README.md`, `docs/user-guide.md`,
-  `ci/smoke/README.md` and the upgrade guidance in `CHANGELOG.md`.
+- For a runtime-floor change, check `requires-python` and the classifiers
+  against the PyO3 `abi3-py*` feature. Align `.github/workflows/build.yml`,
+  `ci/validate_artifacts.py`, its tests, and the install, smoke and upgrade docs.
 - Confirm the changelog version and date are correct.
 - Confirm the diff contains only the intended release preparation.
 
@@ -65,36 +60,21 @@ After the pull request is merged:
 4. Confirm the `v`-prefixed tag does not already exist locally or on `origin`.
 5. Create the tag on the recorded merge SHA and push it to `origin`.
 
-For example, package version `0.1.29` uses tag `v0.1.29`. Treat release tags as
-immutable; never move or reuse an existing tag. Never substitute the current
+Use `vX.Y.Z` for package version `X.Y.Z`. Never move or reuse a tag or substitute the current
 `origin/main` or `HEAD` tip for the release pull request's merge SHA.
 
 ## Publish GitHub Release Notes
 
-The maintainer operating the release publishes notes for every new release
-tag. `v0.3.0` already has notes. Do not backfill or modify historic releases.
-
-1. Prepare the notes from the matching changelog and upgrade notes in the
-   tagged `CHANGELOG.md`. A draft is not a published release. Publish only
-   when explicitly authorized by the developer: a request to publish the
-   notes is sufficient, but approval to tag is not. Ask if timing is unclear.
-2. If publishing before PyPI, include “PyPI publication pending”. Update the
-   line once the files are available; if publication is abandoned, say so in
-   the notes and leave the tag intact. If publishing after PyPI, verify that
-   PyPI lists the expected wheels and sdist for the version first.
-3. Before publishing, verify that the tag on `origin` resolves to the release
-   PR's approved merge SHA (peel annotated tags to their commit). Stop on a
-   missing tag or mismatch. Never create or move a tag in this step.
-4. Inspect any existing release before creating one. If it is already public
-   and matches the expected notes, status and empty asset list, do not
-   duplicate it. For a draft or any discrepancy, confirm the intended action
-   rather than overwriting notes or deleting assets.
-5. To create the authorized public release, use
-   `gh release create "$tag" --verify-tag --notes-file "$notes" --latest="$latest"`.
-   Set `latest=true` only for the highest stable version; otherwise use `false`.
-   For a prerelease, add `--prerelease` and use `latest=false`. Do not attach
-   packages or trigger PyPI publishing.
-6. Verify `gh release view "$tag" --json tagName,isDraft,isPrerelease,body,assets`:
-   the tag must match, the release must be public (not draft), the prerelease
-   status and notes must match, and there must be no uploaded assets. Verify
-   GitHub's Latest label matches the intended stable version.
+1. Use the tagged `CHANGELOG.md` entry, including upgrade notes. The developer's
+   request to publish authorizes the notes; ask if before/after PyPI timing is
+   unclear. For early notes, add “PyPI publication pending” and update that
+   line on publication or abandonment. Otherwise verify the expected files on PyPI first.
+2. Verify the tag on `origin` resolves to the approved merge SHA, peeling
+   annotated tags. Stop on a missing or mismatched tag; never create or move
+   one here. If a release exists, verify it instead of creating another.
+3. Run `gh release create "$tag" --verify-tag --notes-file "$notes" --latest="$latest"`
+   without assets. Set `latest=true` only for the highest stable version; for
+   prereleases use `--prerelease --latest=false`.
+4. Check `gh release view "$tag" --json tagName,isDraft,isPrerelease,body,assets`
+   for the expected tag, public notes, prerelease status and empty assets;
+   verify Latest separately. Stop on discrepancies rather than overwriting a release.
