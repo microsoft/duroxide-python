@@ -29,4 +29,5 @@ python-source = "python"
 module-name = "duroxide._duroxide"
 
 [tool.pytest.ini_options]
+pythonpath = ["."]
 testpaths = ["tests"]

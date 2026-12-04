@@ -8,6 +8,11 @@ This guide covers how to build workflows with duroxide-python. For architecture 
 pip install duroxide
 ```
 
+Starting with 0.4.0, duroxide requires CPython 3.11 or newer. The minimum
+for 0.3.0 is CPython 3.9. On 3.9 or 3.10, pip skips
+incompatible releases, so `pip install -U duroxide` may stay on 0.3.0.
+No further 0.3.x releases are planned through the current release pipeline.
+
 ## Core Concepts
 
 | Concept | What It Is |
